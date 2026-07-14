@@ -1,0 +1,400 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container dashboard-page mt-4">
+  <!-- PAGE HEADER -->
+
+  <div
+    class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"
+  >
+    <div>
+      <h2 class="mb-1">Forecast Overview</h2>
+      <p class="text-muted mb-0">
+        What is forecasted, what matters, and what should you do?
+      </p>
+    </div>
+
+    <form method="GET" action="/dashboard">
+      <input type="hidden" name="view" value="overview" />
+
+      <div class="btn-group horizon-selector">
+        <button
+          type="submit"
+          name="horizon"
+          value="30"
+          class="btn btn-outline-primary {% if horizon == '30' %}active{% endif %}"
+        >
+          30 Days
+        </button>
+
+        <button
+          type="submit"
+          name="horizon"
+          value="60"
+          class="btn btn-outline-primary {% if horizon == '60' %}active{% endif %}"
+        >
+          60 Days
+        </button>
+
+        <button
+          type="submit"
+          name="horizon"
+          value="90"
+          class="btn btn-outline-primary {% if horizon == '90' %}active{% endif %}"
+        >
+          90 Days
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- KPI CARDS -->
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg col-md-4 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg
+            viewBox="12 8 40 44"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <!-- Growth trend line -->
+            <path d="M16 29L25 20L33 25L48 12" />
+
+            <!-- Arrow head -->
+            <path d="M41 12H48V19" />
+
+            <!-- Four bar-chart rectangles -->
+            <rect x="16" y="40" width="5" height="9" rx="1" fill="white" />
+            <rect x="25" y="35" width="5" height="14" rx="1" fill="white" />
+            <rect x="34" y="30" width="5" height="19" rx="1" fill="white" />
+            <rect x="43" y="25" width="5" height="24" rx="1" fill="white" />
+          </svg>
+        </div>
+
+        <div>
+          <span class="kpi-label">Forecast Revenue</span>
+          <h3>$ {{ "{:,.0f}".format(dashboard.revenue) }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg col-md-4 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg
+            viewBox="10 10 44 44"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <!-- Wallet body -->
+            <path
+              d="M14 22.5C14 19.5 16.5 17 19.5 17H42.5C45.5 17 48 19.5 48 22.5V43.5C48 46.5 45.5 49 42.5 49H19.5C16.5 49 14 46.5 14 43.5V22.5Z"
+              fill="none"
+            />
+
+            <!-- Folded wallet top -->
+            <path
+              d="M16 22L39.5 14.5C42 13.7 44.5 15.5 44.5 18V22"
+              fill="white"
+            />
+
+            <!-- Wallet clasp / card section -->
+            <path
+              d="M39 28H50V40H39C35.7 40 33 37.3 33 34C33 30.7 35.7 28 39 28Z"
+              fill="white"
+            />
+
+            <!-- Small clasp dot -->
+            <circle
+              cx="40.5"
+              cy="34"
+              r="1.5"
+              fill="currentColor"
+              stroke="none"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <span class="kpi-label">Forecast Spend</span>
+          <h3>$ {{ "{:,.0f}".format(dashboard.spend) }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg col-md-4 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg viewBox="13 13 74 74" fill="currentColor" aria-hidden="true">
+            <path
+              d="M61.37,54.33a6.4,6.4,0,0,0-.93-2.65A8.76,8.76,0,0,0,58,49.14a14.07,14.07,0,0,0-4.71-2.05l-1.1-.29-1-.25V39.23a3.06,3.06,0,0,1,2.4,1.16,4.36,4.36,0,0,1,1,2.81h5.87a9.3,9.3,0,0,0-.91-3.72,8.21,8.21,0,0,0-2-2.63,9.32,9.32,0,0,0-2.88-1.66,14.45,14.45,0,0,0-3.49-.8V31.2H48.73v3.19a13.54,13.54,0,0,0-3.59.72,9.86,9.86,0,0,0-3.07,1.7,8.05,8.05,0,0,0-2.93,6.43,7.62,7.62,0,0,0,.7,3.46A7,7,0,0,0,41.72,49a9.93,9.93,0,0,0,2.67,1.49c1,.37,2,.7,3,1,.28.06.53.12.77.19a4.8,4.8,0,0,1,.55.19v8.64a5.78,5.78,0,0,1-3.18-1.73A5.07,5.07,0,0,1,44.31,55H38.47q.42,4.89,3,7.41a11.21,11.21,0,0,0,7.24,2.85v3.52h2.45V65.29A12.88,12.88,0,0,0,56.26,64a10.84,10.84,0,0,0,3.17-2.36,8.05,8.05,0,0,0,2.09-5A21.18,21.18,0,0,0,61.37,54.33ZM48.73,46a6.71,6.71,0,0,1-2.85-1.2A2.63,2.63,0,0,1,45,42.66a3.39,3.39,0,0,1,.31-1.51,3,3,0,0,1,.85-1.07,3.68,3.68,0,0,1,1.2-.65,4.81,4.81,0,0,1,1.36-.2Zm6.5,12.19a4.41,4.41,0,0,1-1,1.22,4.89,4.89,0,0,1-1.45.76,7.28,7.28,0,0,1-1.55.35V52.55A10,10,0,0,1,54.63,54a2.89,2.89,0,0,1,1,2.42A3.4,3.4,0,0,1,55.23,58.16Z"
+            />
+            <path
+              d="M83.52,66.3l-6.85,1.57a1.73,1.73,0,0,1-.45,0,2,2,0,0,1-1.06-.3,2,2,0,0,1-.88-1.25l-1.57-6.85a2,2,0,0,1,3.9-.9l.4,1.73A28.89,28.89,0,0,0,35.24,25.21l-2.05-3.43A32.88,32.88,0,0,1,80.26,62.95l2.37-.54a2,2,0,1,1,.89,3.89Z"
+            />
+            <path
+              d="M66.62,78.39A32.88,32.88,0,0,1,19.84,37l-2.48.57a2,2,0,0,1-.89-3.9l6.85-1.57a2,2,0,0,1,1.51.25,2.05,2.05,0,0,1,.89,1.25l1.57,6.86a2,2,0,0,1-1.51,2.39,1.73,1.73,0,0,1-.45,0,2,2,0,0,1-1.94-1.55L23,39.79A28.88,28.88,0,0,0,64.6,74.94Z"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <span class="kpi-label">ROAS</span>
+          <h3>{{ dashboard.roas }}x</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg col-md-4 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <span class="kpi-label">Best Channel</span>
+          <h3>{{ dashboard.best_channel }}</h3>
+          <small>Highest projected ROAS</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg col-md-4 col-sm-6">
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg
+            viewBox="10 10 44 44"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <!-- Main pie ring -->
+            <path d="M30 14a18 18 0 1 0 18 18H30V14Z" fill="none" />
+
+            <!-- Top-right pie segment lifted upward -->
+            <g transform="translate(0 -3)">
+              <path d="M36 14a14 14 0 0 1 14 14H36V14Z" fill="none" />
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <span class="kpi-label">Top Contribution</span>
+          <h3>{{ dashboard.best_contribution }}%</h3>
+          <small>{{ dashboard.best_channel }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI RECOMMENDATION PANEL -->
+
+  <section class="ai-recommendation-panel mb-4">
+    <div class="ai-recommendation-panel__left">
+      <div class="ai-orb">
+        <img
+          src="{{ url_for('static', filename='images/ai-icon.webp') }}"
+          alt="AI recommendation"
+          class="ai-orb__image"
+        />
+      </div>
+
+      <div class="ai-recommendation-panel__content">
+        <div class="ai-recommendation-panel__heading">
+          <span class="ai-sparkle">✦</span>
+          Recommended Actions
+        </div>
+
+        <p class="ai-recommendation-panel__summary">
+          {{ dashboard.ai.causal_summary or "Forecast insight is not available
+          for this horizon." }}
+        </p>
+
+        <div class="ai-metrics-row">
+          <div class="ai-mini-metric">
+            <span class="ai-mini-metric__label">Forecast Revenue</span>
+            <strong>$ {{ "{:,.0f}".format(dashboard.revenue) }}</strong>
+          </div>
+
+          <div class="ai-mini-metric">
+            <span class="ai-mini-metric__label">Blended ROAS</span>
+            <strong>{{ dashboard.roas }}x</strong>
+          </div>
+
+          <div class="ai-mini-metric">
+            <span class="ai-mini-metric__label">Risk Level</span>
+
+            {% if dashboard.ai.operational_risks %}
+            <strong class="risk-medium">Review Required</strong>
+            {% else %}
+            <strong class="risk-low">Low</strong>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="ai-recommendation-panel__buttons">
+          <a
+            href="{{ url_for('dashboard', view='analysis', horizon=horizon) }}"
+            class="btn btn-primary"
+          >
+            View forecast analysis →
+          </a>
+
+          <span class="ai-source-badge"> {{ dashboard.ai.source_label }} </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-recommendation-panel__right">
+      <h5>Suggested Next Steps</h5>
+
+      <ul class="ai-action-list">
+        {% for item in dashboard.ai.recommended_actions[:3] %}
+        <li>{{ item }}</li>
+        {% else %}
+        <li>No recommended actions available.</li>
+        {% endfor %}
+      </ul>
+
+      <div class="ai-risk-box">
+        <strong>Key Risk</strong>
+
+        {% if dashboard.ai.operational_risks %}
+        <p>{{ dashboard.ai.operational_risks[0] }}</p>
+        {% else %}
+        <p>No major risk insight is available.</p>
+        {% endif %}
+      </div>
+
+      {% if dashboard.ai.is_rule_based %}
+      <p class="ai-rule-note">
+        These insights were generated from deterministic forecast rules.
+      </p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- OVERVIEW CHARTS -->
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="card shadow-sm p-3 chart-card">
+        <h5>Revenue vs Spend by Channel</h5>
+        <canvas id="overviewRevenueSpendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm p-3 chart-card">
+        <h5>Revenue Contribution vs ROAS</h5>
+        <canvas id="overviewContributionRoasChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center align-items-center gap-3 mt-5 mb-5">
+
+    <!-- Export Dropdown -->
+
+    <div class="dropdown">
+
+        <button
+            class="btn export-btn dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <svg
+                class="export-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+
+                <polyline points="7 10 12 15 17 10"/>
+
+                <line x1="12" y1="15" x2="12" y2="3"/>
+
+            </svg>
+
+            Export
+
+        </button>
+
+        <ul class="dropdown-menu shadow">
+
+            <li>
+
+                <a
+                    class="dropdown-item"
+                    href="/export/csv?horizon={{ horizon }}">
+
+                    📄 Export CSV
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a
+                    class="dropdown-item"
+                    href="/export/pdf?horizon={{ horizon }}">
+
+                    📑 Export Executive PDF
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Analysis Button -->
+
+    <a
+        href="{{ url_for('dashboard', view='analysis', horizon=horizon) }}"
+        class="btn forecast-analysis-btn">
+
+        View Forecast Analysis →
+
+    </a>
+
+</div>
+</div>
+
+<script>
+  window.dashboardView = "overview";
+  window.channelData = {{ dashboard.channels | tojson }};
+</script>
+
+{% endblock %}

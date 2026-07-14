@@ -1,0 +1,222 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container dashboard-page mt-4">
+  <!-- Page heading + horizon selector -->
+  <div
+    class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"
+  >
+    <div>
+      <h2 class="mb-1">Forecast Analysis</h2>
+      <p class="text-muted mb-0">
+        Channel-level forecast data supporting the recommendations.
+      </p>
+    </div>
+
+    <form method="GET" action="/dashboard">
+      <input type="hidden" name="view" value="analysis" />
+
+      <div class="btn-group horizon-selector">
+        <button
+          type="submit"
+          name="horizon"
+          value="30"
+          class="btn btn-outline-primary {% if horizon == '30' %}active{% endif %}"
+        >
+          30 Days
+        </button>
+
+        <button
+          type="submit"
+          name="horizon"
+          value="60"
+          class="btn btn-outline-primary {% if horizon == '60' %}active{% endif %}"
+        >
+          60 Days
+        </button>
+
+        <button
+          type="submit"
+          name="horizon"
+          value="90"
+          class="btn btn-outline-primary {% if horizon == '90' %}active{% endif %}"
+        >
+          90 Days
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-4">
+    <!-- Revenue -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm chart-card chart-card--analysis">
+        <div class="chart-card__header">
+          <div>
+            <h5>Revenue by Channel</h5>
+            <p>Expected revenue across advertising platforms.</p>
+          </div>
+
+          <span class="chart-badge chart-badge--blue"> Revenue </span>
+        </div>
+
+        <div class="chart-canvas-wrap">
+          <canvas id="revenueByChannelChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spend -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm chart-card chart-card--analysis">
+        <div class="chart-card__header">
+          <div>
+            <h5>Spend by Channel</h5>
+            <p>Planned budget allocation by platform.</p>
+          </div>
+
+          <span class="chart-badge chart-badge--pink"> Spend </span>
+        </div>
+
+        <div class="chart-canvas-wrap">
+          <canvas id="spendByChannelChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROAS -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm chart-card chart-card--analysis">
+        <div class="chart-card__header">
+          <div>
+            <h5>ROAS by Channel</h5>
+            <p>Expected return for every $1 invested.</p>
+          </div>
+
+          <span class="chart-badge chart-badge--gold"> Efficiency </span>
+        </div>
+
+        <div class="chart-canvas-wrap">
+          <canvas id="roasChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contribution -->
+    <div class="col-lg-6">
+      <div
+        class="card shadow-sm chart-card chart-card--analysis chart-card--pie"
+      >
+        <div class="chart-card__header">
+          <div>
+            <h5>Revenue Contribution</h5>
+            <p>Share of forecast revenue by channel.</p>
+          </div>
+
+          <span class="chart-badge chart-badge--purple"> Channel Mix </span>
+        </div>
+
+        <div class="chart-canvas-wrap chart-canvas-wrap--pie">
+          <canvas id="contributionChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizon comparison -->
+    <div class="col-12">
+      <div
+        class="card shadow-sm chart-card chart-card--analysis chart-card--wide"
+      >
+        <div class="chart-card__header">
+          <div>
+            <h5>30 / 60 / 90 Day Revenue Comparison</h5>
+            <p>Portfolio revenue forecast across selected planning horizons.</p>
+          </div>
+
+          <span class="chart-badge chart-badge--blue"> Forecast Trend </span>
+        </div>
+
+        <div class="chart-canvas-wrap chart-canvas-wrap--wide">
+          <canvas id="horizonComparisonChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forecast table -->
+  <div class="card shadow-sm forecast-table-card mt-4 mb-5">
+    <div class="card-body p-4">
+      <div class="forecast-table-card__header">
+        <div>
+          <h5 class="mb-1">Channel Forecast Details</h5>
+          <p class="text-muted mb-0">
+            Summary of projected channel performance.
+          </p>
+        </div>
+
+        <span class="forecast-table-card__tag"> {{ horizon }} Day View </span>
+      </div>
+
+      <div class="table-responsive mt-4">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Revenue</th>
+              <th>Spend</th>
+              <th>ROAS</th>
+              <th>Contribution</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for row in dashboard.channels %}
+            <tr>
+              <td>
+                <span class="channel-name"> {{ row["Channel"] | title }} </span>
+              </td>
+
+              <td class="table-money">
+                $ {{ "{:,.0f}".format(row["Revenue Forecast"]) }}
+              </td>
+
+              <td class="table-money">
+                $ {{ "{:,.0f}".format(row["Spend Forecast"]) }}
+              </td>
+
+              <td>
+                <span class="roas-pill">
+                  {{ "%.2f"|format(row["ROAS Forecast"]) }}x
+                </span>
+              </td>
+
+              <td>
+                <div class="contribution-cell">
+                  <div
+                    class="contribution-bar contribution-bar--log"
+                    data-contribution="{{ row['Revenue Contribution (%)'] }}"
+                  >
+                    <span></span>
+                  </div>
+
+                  <strong>
+                    {{ "%.2f"|format(row["Revenue Contribution (%)"]) }}%
+                  </strong>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.dashboardView = "analysis";
+  window.channelData = {{ dashboard.channels | tojson }};
+  window.comparisonData = {{ comparison | tojson }};
+</script>
+
+{% endblock %}

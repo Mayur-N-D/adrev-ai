@@ -1,0 +1,324 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container mt-5">
+  <form
+    id="forecastUploadForm"
+    action="/generate"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="row justify-content-center g-4">
+      <!-- GOOGLE -->
+      <div class="col-lg-4">
+        <div class="upload-card upload-card--google">
+          <div class="upload-card__header">
+            <div class="google-logo-badge">
+              <img
+                src="{{ url_for('static', filename='images/google-ads-logo.png') }}"
+                alt="Google Ads"
+                class="google-ads-logo"
+              />
+            </div>
+
+            <div class="upload-title">Google Ads</div>
+          </div>
+
+          <label class="upload-dropzone">
+            <input
+              id="google_file"
+              type="file"
+              name="google_file"
+              accept=".csv"
+              required
+            />
+
+            <div class="upload-icon">☁️</div>
+
+            <div class="upload-dropzone__main">Upload your CSV file</div>
+
+            <div class="upload-dropzone__sub">click to browse</div>
+            <div id="google_file_name" class="selected-file">
+              No file selected
+            </div>
+
+            <div class="upload-footer">
+              <svg
+                class="upload-footer__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8M8 17h6" />
+              </svg>
+
+              <span>Supported file format: CSV</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- META -->
+      <div class="col-lg-4">
+        <div class="upload-card upload-card--meta">
+          <div class="upload-card__header">
+            <div class="meta-logo-badge">
+              <img
+                src="{{ url_for('static', filename='images/facebook-meta-logo.png') }}"
+                alt="Meta Ads"
+                class="meta-logo"
+              />
+            </div>
+
+            <div class="upload-title">Meta Ads</div>
+          </div>
+
+          <label class="upload-dropzone">
+            <input
+              id="meta_file"
+              type="file"
+              name="meta_file"
+              accept=".csv"
+              required
+            />
+
+            <div class="upload-icon">☁️</div>
+
+            <div class="upload-dropzone__main">Upload your CSV file</div>
+
+            <div class="upload-dropzone__sub">click to browse</div>
+            <div id="meta_file_name" class="selected-file">
+              No file selected
+            </div>
+
+            <div class="upload-footer">
+              <svg
+                class="upload-footer__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8M8 17h6" />
+              </svg>
+
+              <span>Supported file format: CSV</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- BING -->
+      <div class="col-lg-4">
+        <div class="upload-card upload-card--microsoft">
+          <div class="upload-card__header">
+            <div class="google-logo-badge">
+              <img
+                src="{{ url_for('static', filename='images/microsoft-logo.png') }}"
+                alt="Microsoft Bing Ads"
+                class="google-ads-logo"
+              />
+            </div>
+
+            <div class="upload-title">Microsoft/Bing Ads</div>
+          </div>
+
+          <label class="upload-dropzone">
+            <input
+              id="bing_file"
+              type="file"
+              name="bing_file"
+              accept=".csv"
+              required
+            />
+
+            <div class="upload-icon">☁️</div>
+
+            <div class="upload-dropzone__main">Upload your CSV file</div>
+
+            <div class="upload-dropzone__sub">click to browse</div>
+            <div id="bing_file_name" class="selected-file">
+              No file selected
+            </div>
+
+            <div class="upload-footer">
+              <svg
+                class="upload-footer__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 2v6h6" />
+                <path d="M8 13h8M8 17h6" />
+              </svg>
+
+              <span>Supported file format: CSV</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <button
+        id="generateForecastButton"
+        type="submit"
+        class="btn forecast-btn button--calypso"
+      >
+        <span class="forecast-btn__content">
+          <svg
+            class="svg-icon"
+            style="
+              width: 1.35em;
+              height: 1.35em;
+              vertical-align: middle;
+              fill: currentColor;
+              overflow: visible;
+            "
+            viewBox="0 0 1024 1024"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Thicker cloud -->
+            <path
+              d="M795.694545 395.636364a289.047273 289.047273 0 0 0-567.38909 0
+      197.585455 197.585455 0 0 0 18.385454 395.636363h30.952727
+      a35 35 0 0 0 0-70H246.690909
+      a151.272727 151.272727 0 1 1-2.327273-302.545455
+      l23.272728 5.352727 3.025454-25.6
+      a242.269091 242.269091 0 0 1 480.814546 0
+      l4.654545 25.134546 23.272727-4.887273
+      a151.272727 151.272727 0 1 1-2.327272 302.545455
+      h-34.909091a35 35 0 0 0 0 70h35.141818
+      a197.585455 197.585455 0 0 0 18.385454-395.636363z"
+            />
+
+            <!-- Thicker upload arrow -->
+            <path
+              d="M544 472
+      a45 45 0 0 0-64 0
+      L338 614
+      a45 45 0 0 0 64 64
+      l64-64v224
+      a45 45 0 0 0 90 0V614
+      l64 64
+      a45 45 0 0 0 64-64z"
+            />
+          </svg>
+
+          <span>Generate Forecast</span>
+        </span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<div
+  id="forecastLoadingOverlay"
+  class="forecast-loading-overlay"
+  aria-hidden="true"
+>
+  <div class="forecast-loading-card">
+    <video
+      id="forecastLoadingVideo"
+      class="forecast-loading-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source
+        src="{{ url_for('static', filename='videos/forecast-loading.mp4') }}"
+        type="video/mp4"
+      />
+    </video>
+
+    <!-- Backup loader: shown if the video cannot load -->
+    <div id="forecastLoadingFallback" class="forecast-loading-fallback">
+      <div class="forecast-spinner" aria-hidden="true"></div>
+    </div>
+
+    <h3>Generating Forecast...</h3>
+    <p>Running pipeline...</p>
+    <small>This may take 30-60 seconds</small>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("forecastUploadForm");
+  const button = document.getElementById("generateForecastButton");
+  const overlay = document.getElementById("forecastLoadingOverlay");
+  const loadingVideo = document.getElementById("forecastLoadingVideo");
+  const fallback = document.getElementById("forecastLoadingFallback");
+
+  // If the MP4 cannot load or play, reveal the spinner backup.
+  function showLoadingFallback() {
+    loadingVideo.style.display = "none";
+    fallback.classList.add("forecast-loading-fallback--visible");
+  }
+
+  loadingVideo.addEventListener("error", showLoadingFallback);
+
+  form.addEventListener("submit", function () {
+    if (!this.checkValidity()) {
+      return;
+    }
+
+    button.disabled = true;
+    button.setAttribute("aria-disabled", "true");
+
+    overlay.classList.add("forecast-loading-overlay--visible");
+    overlay.setAttribute("aria-hidden", "false");
+
+    // Restart the animation from the beginning on each submit.
+    loadingVideo.currentTime = 0;
+
+    loadingVideo.play().catch(showLoadingFallback);
+  });
+
+  function showSelectedFile(inputId, outputId) {
+    const input = document.getElementById(inputId);
+    const output = document.getElementById(outputId);
+
+    input.addEventListener("change", function () {
+      if (input.files && input.files.length > 0) {
+        output.textContent = input.files[0].name;
+        output.classList.add("selected-file--active");
+      } else {
+        output.textContent = "No file selected";
+        output.classList.remove("selected-file--active");
+      }
+    });
+  }
+
+  showSelectedFile("google_file", "google_file_name");
+  showSelectedFile("meta_file", "meta_file_name");
+  showSelectedFile("bing_file", "bing_file_name");
+</script>
+
+{% endblock %}
